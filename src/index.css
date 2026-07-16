@@ -1,0 +1,149 @@
+/* ============================================================
+   ARCADE — design system
+   Aesthetic: "arcade terminal" — deep charcoal base, acid-lime
+   primary, magenta secondary, angular display type, neon depth.
+   ============================================================ */
+
+:root {
+  /* base / surfaces */
+  --bg: #07080c;
+  --bg-2: #0b0d13;
+  --surface: #11141d;
+  --surface-2: #161a26;
+  --surface-3: #1d2230;
+  --border: #232838;
+  --border-strong: #313a52;
+
+  /* text */
+  --text: #f4f6fb;
+  --text-dim: #aab2c5;
+  --text-faint: #6b7589;
+
+  /* accents */
+  --lime: #c6f24e;
+  --lime-soft: #d9fb7e;
+  --lime-deep: #97c61f;
+  --magenta: #ff4d8d;
+  --violet: #8b6bff;
+  --cyan: #4ee0f2;
+
+  /* score scale */
+  --score-high: #c6f24e;
+  --score-mid: #ffd24e;
+  --score-low: #ff6b6b;
+
+  /* effects */
+  --glow-lime: 0 0 0 1px rgba(198, 242, 78, 0.5),
+    0 0 24px rgba(198, 242, 78, 0.28);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  --ring-focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--lime);
+
+  --radius: 14px;
+  --radius-lg: 20px;
+
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Sora", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* layered atmosphere: two soft accent meshes + a faint grid */
+  background-image:
+    radial-gradient(
+      900px 520px at 8% -8%,
+      rgba(198, 242, 78, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      760px 480px at 100% 0%,
+      rgba(139, 107, 255, 0.1),
+      transparent 55%
+    ),
+    radial-gradient(
+      640px 520px at 50% 120%,
+      rgba(255, 77, 141, 0.06),
+      transparent 60%
+    ),
+    linear-gradient(var(--bg-2), var(--bg));
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+/* faint scanline / grid texture overlay for the arcade feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.014) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.014) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 120% 90% at 50% 0%, #000 35%, transparent 90%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+form {
+  width: 100%;
+}
+
+/* headings use the angular display face */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 99px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+::selection {
+  background: var(--lime);
+  color: #06150a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
