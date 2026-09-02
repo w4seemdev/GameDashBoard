@@ -2,6 +2,7 @@
 import { AxiosRequestConfig, CanceledError } from "axios";
 import { useEffect, useState } from "react";
 import apiClient from "../services/api-client";
+import { getDemoData } from "../services/demoData";
 
 
 interface fetchResponse<T> {
@@ -24,7 +25,16 @@ const useingData = <T>(endpoint: string, deps?: any[], requestConfig?: AxiosRequ
       })
       .catch((err) => {
         if (err instanceof CanceledError) return;
-        setError(err.message);
+        // Without a VITE_RAWG_KEY, RAWG replies 401 with no CORS headers, so the
+        // browser reports a generic network error and the dashboard has nothing
+        // to render. Fall back to the bundled fixtures so the UI stays usable.
+        const demo = getDemoData(endpoint, requestConfig?.params);
+        if (demo) {
+          setingData(demo as T[]);
+          setError("");
+        } else {
+          setError(err.message);
+        }
         setLoading(false);
       });
     return () => controller.abort();
